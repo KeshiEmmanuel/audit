@@ -4,23 +4,65 @@
   --background: #ffffff;
   --foreground: #171717;
 }
+body {
+  @apply bg-gradient-to-b min-h-screen from-gray-100/10 to-gray-100/70;
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-slab: var(--font-slab);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.button-component--dark {
+  background: linear-gradient(180deg, #1a1a1a, #0f0f0f), #7e43ff;
+  color: #ffffff;
+  box-shadow:
+    0 1px 2px #00000080,
+    0 0 0 1px #a87eff99;
+  border: none;
+  transition: all 0.2s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.button-component--dark:hover {
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a), #925fff;
+  box-shadow:
+    0 2px 6px #000000b3,
+    0 0 0 1px #b693ffcc;
+  transform: translateY(-1px);
+}
+
+.button-component--dark:active {
+  background: linear-gradient(180deg, #111, #000), #6d30e0;
+  box-shadow:
+    0 1px 2px #00000099,
+    0 0 0 1px #5b1acccc;
+  transform: translateY(0);
+}
+
+.button-component--white {
+  background: linear-gradient(180deg, #f9f9f9, #ffffff), #ffffff;
+  color: #1a1a1a;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(126, 67, 255, 0.3);
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.button-component--white:hover {
+  background: linear-gradient(180deg, #ffffff, #f3f0ff);
+  box-shadow:
+    0 2px 6px rgba(126, 67, 255, 0.25),
+    0 0 0 1px rgba(126, 67, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.button-component--white:active {
+  background: linear-gradient(180deg, #f1e9ff, #e4d8ff);
+  box-shadow:
+    0 1px 3px rgba(126, 67, 255, 0.35),
+    0 0 0 1px rgba(126, 67, 255, 0.5);
+  transform: translateY(0);
 }
