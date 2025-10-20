@@ -1,4 +1,5 @@
 "use client";
+import { handleAddToWaitList } from "@/utils";
 import { useState, useCallback, FormEvent } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { MdCancel } from "react-icons/md";
