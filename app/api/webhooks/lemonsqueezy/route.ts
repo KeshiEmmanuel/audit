@@ -101,19 +101,16 @@ async function processAuditScan(orderData: any) {
       plainEnglishAnalysis: analysis,
     });
     // 3. Generate PDF
-    const pdfStream = generateReportPDF({
-      websiteUrl: waveResults.statistics.pageurl,
-      pageTitle: waveResults.statistics.pagetitle,
+    const pdfBuffer = generateReportPDF({
       categories: waveResults.categories,
       plainEnglishAnalysis: analysis,
     });
 
-    const pdfBuffer = await streamToBuffer(pdfStream);
     console.log("[Scan] PDF generated");
 
     // 4. Send email
-    await sendReportEmail(orderData.email, pdfBuffer);
-    console.log("[Scan] Email sent to:", orderData.email);
+    await sendReportEmail(orderData.user_email, await pdfBuffer);
+    console.log("[Scan] Email sent to:", orderData.user_email);
 
     // 5. Log success
     console.log("[Scan] Audit complete for order:", orderData.orderId);
@@ -121,11 +118,4 @@ async function processAuditScan(orderData: any) {
     console.error("[Scan] Error during audit:", error);
     throw error;
   }
-}
-async function streamToBuffer(stream: Readable): Promise<Buffer> {
-  const chunks: Uint8Array[] = [];
-  for await (const chunk of stream) {
-    chunks.push(chunk);
-  }
-  return Buffer.concat(chunks);
 }
